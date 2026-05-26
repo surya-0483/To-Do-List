@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<script>
+ let products = [
+        {
+          brand: "apple",
+          name: "iPhone 15",
+          price: 80000,
+          img: "https://picsum.photos/seed/apple1/200",
+        },
+        {
+          brand: "samsung",
+          name: "Galaxy S23",
+          price: 70000,
+          img: "https://picsum.photos/seed/samsung1/200",
+        },
+        {
+          brand: "onePlus",
+          name: "OnePlus 11",
+          price: 55000,
+          img: "https://picsum.photos/seed/oneplus1/200",
+        },
+        {
+          brand: "apple",
+          name: "iPhone 14",
+          price: 60000,
+          img: "https://picsum.photos/seed/apple2/200",
+        },
+        {
+          brand: "samsung",
+          name: "A52",
+          price: 25000,
+          img: "https://picsum.photos/seed/samsung2/200",
+        },
+      ];
+      console.log(products)
+
+    let filterarr=products.filter((val)=>{
+        return val.brand=='samsung'
+    })
+    console.log(filterarr)
+
+    let sarr=products.sort((a,b)=>{
+        return a.price-b.price
+    })
+    console.log(sarr)
+
+    let totalarr=products.reduce((acc,val)=>{
+        return acc+val.price
+    },0)
+    console.log(totalarr )
+
+    /*
+    localstorage
+
+    
+    
+    */ 
+   let data=1
+   localStorage.setItem('num',data)
+
+ let val=  localStorage.getItem('num')
+ console.log(val)
+
+  let obj={name:'jessy'}
+ localStorage.setItem('obj',JSON.stringify(obj))
+ let objvalue=JSON.parse(localStorage.getItem('obj'))
+ console.log(objvalue)
+/*
+
+let cons
+arrow function
+spread operator
+
+destructuring
+
+foreach and map
+
+filter
+it is used to create a filtered array by applying provided function
+for every elemtn
+it returns the filtered array
+
+arr=[1,2,3,4,5,6,7]
+let fillarr=arr.filter((val,ind,ar)=>{
+return val%2==0
+})
+console.log(fillarr)
+
+*/ 
+
+// arr=[1,2,3,4,5,6,7]
+// let fillarr=arr.filter((val,ind,ar)=>{
+// return val%2==0
+// })
+// console.log(fillarr)
+
+// let num=[1,2,3,4]
+// let total=num.reduce((acc,val,ind,ar)=>{
+//     return acc+val
+// },0)
+// console.log(total)
+
+// let data=[8,12,3]
+// let sorted=data.sort((a,b)=>{
+//     return a-b
+// })
+// console.log(sorted)
+</script>
+    
+</body>
+</html>
