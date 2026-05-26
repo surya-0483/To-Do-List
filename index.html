@@ -1,119 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Simple To-Do App</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            background: #f2f2f2;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 450px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            background: black;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .task {
+            margin-top: 15px;
+            background: #f7f7f7;
+            padding: 12px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete-btn {
+            background: crimson;
+        }
+    </style>
 </head>
+
 <body>
+    <div class="container">
+        <h1>My Tasks</h1>
+        <div class="input-box">
+            <input type="text" id="taskinp" placeholder="Enter Task">
+            <button onclick="addTask()">Add</button>
+        </div>
+        <div id="tasks"></div>
+    </div>
+    <script>
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || []
+        showTasks()
+        function addTask() {
+            let input = document.getElementById('taskinp')
+            if (input.value == '') {
+                alert('Enter a task')
+                return
+            }
+            tasks.push(input.value)
+            localStorage.setItem('tasks', JSON.stringify(tasks))
+            input.value = ''
+            showTasks()
+        }
+        function showTasks() {
+            let tasksDiv = document.getElementById('tasks')
+            let allTasks = JSON.parse(localStorage.getItem('tasks')) || []
+            let result = ''
+            allTasks.forEach((value, index) => {
+                result += `
+        <div class="task">
+          <h3>${value}</h3>
+          <button class="delete-btn" onclick="removeTask(${index})">
+            Delete
+          </button>
+        </div>
+        `
+            })
+            tasksDiv.innerHTML = result
+        }
+        function removeTask(index) {
+            let allTasks = JSON.parse(localStorage.getItem('tasks'))
+            allTasks.splice(index, 1)
+            localStorage.setItem('tasks', JSON.stringify(allTasks))
+            tasks = allTasks
+            showTasks()
+        }
 
-<script>
- let products = [
-        {
-          brand: "apple",
-          name: "iPhone 15",
-          price: 80000,
-          img: "https://picsum.photos/seed/apple1/200",
-        },
-        {
-          brand: "samsung",
-          name: "Galaxy S23",
-          price: 70000,
-          img: "https://picsum.photos/seed/samsung1/200",
-        },
-        {
-          brand: "onePlus",
-          name: "OnePlus 11",
-          price: 55000,
-          img: "https://picsum.photos/seed/oneplus1/200",
-        },
-        {
-          brand: "apple",
-          name: "iPhone 14",
-          price: 60000,
-          img: "https://picsum.photos/seed/apple2/200",
-        },
-        {
-          brand: "samsung",
-          name: "A52",
-          price: 25000,
-          img: "https://picsum.photos/seed/samsung2/200",
-        },
-      ];
-      console.log(products)
+    </script>
 
-    let filterarr=products.filter((val)=>{
-        return val.brand=='samsung'
-    })
-    console.log(filterarr)
-
-    let sarr=products.sort((a,b)=>{
-        return a.price-b.price
-    })
-    console.log(sarr)
-
-    let totalarr=products.reduce((acc,val)=>{
-        return acc+val.price
-    },0)
-    console.log(totalarr )
-
-    /*
-    localstorage
-
-    
-    
-    */ 
-   let data=1
-   localStorage.setItem('num',data)
-
- let val=  localStorage.getItem('num')
- console.log(val)
-
-  let obj={name:'jessy'}
- localStorage.setItem('obj',JSON.stringify(obj))
- let objvalue=JSON.parse(localStorage.getItem('obj'))
- console.log(objvalue)
-/*
-
-let cons
-arrow function
-spread operator
-
-destructuring
-
-foreach and map
-
-filter
-it is used to create a filtered array by applying provided function
-for every elemtn
-it returns the filtered array
-
-arr=[1,2,3,4,5,6,7]
-let fillarr=arr.filter((val,ind,ar)=>{
-return val%2==0
-})
-console.log(fillarr)
-
-*/ 
-
-// arr=[1,2,3,4,5,6,7]
-// let fillarr=arr.filter((val,ind,ar)=>{
-// return val%2==0
-// })
-// console.log(fillarr)
-
-// let num=[1,2,3,4]
-// let total=num.reduce((acc,val,ind,ar)=>{
-//     return acc+val
-// },0)
-// console.log(total)
-
-// let data=[8,12,3]
-// let sorted=data.sort((a,b)=>{
-//     return a-b
-// })
-// console.log(sorted)
-</script>
-    
 </body>
+
 </html>
